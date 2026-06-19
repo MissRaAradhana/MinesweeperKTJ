@@ -1,0 +1,392 @@
+:root {
+    --cell-size: 32px;
+    /* Background */
+    --bg-color-2: #1f0631;
+    --bg-color-3: #3b146f;
+    --bg-color-4: #9b5cff;
+
+    /* Text */
+    --text-color: #f5f0ff;
+    --text-dark: #2d1b4e;
+
+    /* Cards / Containers */
+    --card-bg: rgba(255, 255, 255, 0.12);
+    --card-border: rgba(196, 181, 253, 0.35);
+
+    /* Minesweeper Board */
+    --board-bg: rgba(255,255,255,0.15);
+    --board-border: #a855f7;
+
+   /* Dark mode tiles */
+    --cell-bg-hidden: #19073b;      /* dark lavender */
+    --cell-bg-hover: #5b3aa8;       /* purple glow */
+    --cell-bg-revealed: #472b83;    /* dark card-like */
+    --cell-border: #8b5cf6;         /* neon purple */
+    /* Buttons */
+    --btn-primary: #8b5cf6;
+    --btn-primary-hover: #a855f7;
+
+    --btn-secondary: #ec4899;
+    --btn-secondary-hover: #b83a7b;
+    --btn-danger: #bb3ff4;
+
+    --leaderboard-grid-bg: rgba(255, 255, 255, 0.1);
+
+    /* Effects */
+    --shadow: rgba(168, 85, 247, 0.35);
+}
+html:has(#theme-toggle:checked) {
+    /* Background */
+    --bg-color-2: #c084fc;
+    --bg-color-3: #e5b5f8;
+    --bg-color-4: #fdfbff;
+
+
+    /* Text */
+    --text-color: #24103f;
+    --text-dark: #12051f;
+
+
+    /* Cards / Containers */
+    --card-bg: rgba(170, 111, 204, 0.418);
+    --card-border: rgba(124, 58, 237, 0.3);
+
+
+    /* Minesweeper Board */
+    --board-bg: rgba(255, 255, 255, 0.15);
+    --board-border: #8b5cf6;
+
+
+    /* Tiles */
+    --cell-bg-hidden: #ddd6fe;
+    --cell-bg-hover: #c4b5fd;
+    --cell-bg-revealed: #ffffff;
+    --cell-border: #a78bfa;
+
+
+    /* Buttons */
+    --btn-primary: #7c3aed;
+    --btn-primary-hover: #6d28d9;
+
+    --btn-tertiary: #f43f5e;
+    --btn-tertiary-hover: #e11d48;
+
+    --btn-secondary: #ec4899;
+    --btn-secondary-hover: #db2777;
+
+
+    /* Effects */
+    --shadow: rgba(124, 58, 237, 0.35);
+}
+
+/* ---- GLOBAL STYLES ---- */
+body {
+     background: radial-gradient(
+        circle at center,
+        var(--bg-color-4),
+        var(--bg-color-3),
+        var(--bg-color-2)
+    );
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px; /* Reduced padding from 20px so mobile has more width */
+}
+
+/* ---- HEADER ---- */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.game-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon {
+    font-size: 50px;
+}
+#leaderboard-easy, #leaderboard-medium, #leaderboard-hard {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.title-text h1 {
+    margin: 0;
+
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    color: var(--text-color);
+
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 10px var(--shadow),
+        0 0 25px rgba(168, 85, 247, 0.4);
+
+}
+
+
+.title-text p {
+    margin: 8px 0 0;
+
+    font-size: 15px;
+    letter-spacing: 1px;
+
+    color: var(--text-color);
+
+    opacity: 0.75;
+
+    font-style: italic;
+}
+
+.theme-btn {
+    align-self: flex-start;
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    user-select: none;
+}
+
+/* ---- CONTROLS & HUD ---- */
+.controls-card {
+    background: var(--card-bg);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.settings {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 15px;
+}
+#difficulty, #custom-rows, #custom-cols, #custom-mines  {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: black;
+}
+
+select, input {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+}
+
+input[type="number"] { width: 60px; }
+
+button {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.primary-btn { background-color: var(--btn-primary); }
+.primary-btn:hover { background-color: var(--btn-primary-hover); }
+.secondary-btn { background-color: var(--btn-secondary); }
+.secondary-btn:hover { background-color: var(--btn-secondary-hover); }
+.danger-btn { background-color: var(--btn-danger); }
+.danger-btn:hover { background-color:#7a298a ; }
+
+.hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-bg);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: bold;
+}
+.hud-status { font-size: 28px; cursor: pointer; user-select: none; }
+
+/* ---- GAME BOARD ---- */
+.board-wrapper {
+    display: block; 
+    text-align: center; /* Centers the board neatly */
+    margin-bottom: 20px;
+    width: 100%;
+    
+    /* Ensures clean scrolling for massive custom grids */
+    overflow: auto; 
+    max-height: 75vh; 
+}
+
+#board {
+    display: inline-grid;
+    grid-template-columns: repeat(var(--cols), var(--cell-size));
+    
+    /* Magic resizing: Cells are always between 20px and 40px */
+    grid-template-columns: repeat(var(--cols), minmax(20px, 40px));
+    gap: 1px;
+    
+    background-color: var(--board-bg);
+    padding: 3px;
+    border: 3px solid var(--board-border);
+    border-radius: 5px;
+    touch-action: manipulation;
+}
+
+
+  .cell {
+    /* Height matches the variable */
+    height: var(--cell-size); 
+    
+    background-color: var(--cell-bg-hidden);
+    border: 1px outset var(--cell-border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 900;
+    
+    /* Safely clamps font size so it always fits */
+    font-size: calc(var(--cell-size) * 0.6);  
+    
+    cursor: pointer;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+.cell:hover { background-color: var(--cell-bg-hover); }
+.cell:focus { outline: 2px solid #f1c40f; outline-offset: -2px; }
+
+.cell.revealed {
+    background-color: var(--cell-bg-revealed);
+    border: 1px solid var(--cell-border);
+    cursor: default;
+}
+
+/* Number Colors */
+.x1 { color: #2980b9; }
+.x2 { color: #27ae60; }
+.x3 { color: #c0392b; }
+.x4 { color: #8e44ad; }
+.x5 { color: #d35400; }
+.x6 { color: #16a085; }
+.x7 { color: #34495e; }
+.x8 { color: #7f8c8d; }
+
+/* Incorrect Flag */
+.cell.incorrect-flag {
+    background-color: #ff9ff3;
+    position: relative;
+}
+.cell.incorrect-flag::after {
+    content: '❌';
+    position: absolute;
+    font-size: 14px;
+}
+
+/* Explosion Animation */
+.cell.explode {
+    animation: explodeAnim 0.6s forwards;
+}
+
+@keyframes explodeAnim {
+    0% { transform: scale(1); background-color: #e74c3c; box-shadow: 0 0 0px red; }
+    50% { transform: scale(1.3); background-color: #f1c40f; box-shadow: 0 0 15px yellow; z-index: 10; }
+    100% { transform: scale(1); background-color: #c0392b; }
+}
+
+/* ---- STATS & LEADERBOARD ---- */
+.stats-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.stats-card, .leaderboard-card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    flex: 1;
+    min-width: 300px;
+}
+
+.leaderboard-grids {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.leaderboard-grids ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+}
+
+.leaderboard-grids li {
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.instructions {
+    margin-top: 30px;
+    font-size: 14px;
+    text-align: center;
+    opacity: 0.8;
+}
+#logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+html[data-theme="ocean"] {
+    --board-border: #0d47a1;
+    --cell-bg-hidden: #64b5f6;
+    --cell-bg-hover: #90caf9;
+    --cell-bg-revealed: #e3f2fd;
+    --cell-border: #1976d2;
+}
+
+html[data-theme="forest"] {
+    --board-border: #004d40;
+    --cell-bg-hidden: #4db6ac;
+    --cell-bg-hover: #80cbc4;
+    --cell-bg-revealed: #e0f2f1;
+    --cell-border: #00695c;
+}
+
+html[data-theme="ruby"] {
+    --board-border: #5c0000;
+    --cell-bg-hidden: #ff7675;
+    --cell-bg-hover: #ff9999;
+    --cell-bg-revealed: #ffeaa7;
+    --cell-border: #d63031;
+}
+#board-theme {
+    color: black;
+}
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .leaderboard-grids { grid-template-columns: 1fr; }
+    .game-header { flex-direction: column; text-align: center; gap: 15px; }
+}

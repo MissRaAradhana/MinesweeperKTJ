@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Last Tile - Minesweeper</title>
+    <link rel="stylesheet" href="stylemin.css">
+</head>
+<body>
+    <!-- Hidden checkbox for pure CSS dark mode toggle using :has() -->
+    <input type="checkbox" id="theme-toggle" hidden>
+    
+    <div class="container">
+        <!-- Header Section -->
+        <header class="game-header">
+            <div class="game-title">
+               <img id="logo" src="image2.png" alt="Logo">
+                <div class="title-text">
+                    <h1>The Last Tile</h1>
+                    <p>Think carefully. Click wisely. Clear the field!</p>
+                </div>
+            </div>
+            <label for="theme-toggle" class="theme-btn">🌗</label>
+        </header>
+
+        <!-- Controls Section -->
+        <section class="controls-card">
+            <label for="board-theme">🎨 Theme:</label>
+    
+    <select id="board-theme">
+    <option value="classic">Classic Purple</option>
+    <option value="ocean">Ocean Blue</option>
+    <option value="forest">Forest Green</option>
+    <option value="ruby">Ruby Red</option>
+</select>
+            <label for="cell-size-slider">🔎 Zoom:</label>
+        <input type="range" id="cell-size-slider" min="20" max="60" value="32">
+        
+
+            <div class="settings">
+                <label for="difficulty">Difficulty:</label>
+                <select id="difficulty">
+                    <option id="easy-option" value="easy">Easy (9x9, 10 Mines)</option>
+                    <option value="medium">Medium (16x16, 40 Mines)</option>
+                    <option value="hard">Hard (30x16, 99 Mines)</option>
+                    <option value="custom">Custom...</option>
+                </select>
+
+                <div id="custom-inputs" style="display: none;">
+                    <input type="number" id="custom-w" placeholder="Cols" min="4" max="100">
+                    <input type="number" id="custom-h" placeholder="Rows" min="4" max="100">
+                    <input type="number" id="custom-m" placeholder="Mines" min="1">
+                </div>
+
+                <button id="new-game-btn" class="primary-btn">New Game</button>
+                <button id="reset-btn" class="secondary-btn">Reset Board</button>
+            </div>
+
+            <!-- Stats/HUD -->
+            <div class="hud">
+                <div class="hud-box">🚩 Flags Left: <span id="mines-count">10</span></div>
+                <div id="game-status" class="hud-status">😊</div>
+                <div class="hud-box">⏱️ Time: <span id="timer">0</span>s</div>
+            </div>
+        </section>
+
+        <!-- Game Board -->
+        <section class="board-wrapper">
+            <div id="board"></div>
+        </section>
+
+        <!-- Statistics & Leaderboard -->
+        <section class="stats-container">
+            <div class="stats-card">
+                <h3>📊 Your Stats</h3>
+                <p>Games Played: <span id="stat-played">0</span></p>
+                <p>Games Won: <span id="stat-won">0</span></p>
+                <p>Win Rate: <span id="stat-rate">0</span>%</p>
+                <button id="clear-stats-btn" class="danger-btn">Reset Stats</button>
+            </div>
+            
+            <div class="leaderboard-card">
+                <h3>🏆 Leaderboard (Top 3)</h3>
+                <div class="leaderboard-grids">
+                    <div id="leaderboard-easy" class="leaderboard-grid">
+                        <h4>Easy</h4>
+                        <ul id="lb-easy"></ul>
+                    </div>
+                    <div id="leaderboard-medium" class="leaderboard-grid">
+                        <h4>Medium</h4>
+                        <ul id="lb-medium"></ul>
+                    </div>
+                    <div id="leaderboard-hard" class="leaderboard-grid">
+                        <h4>Hard</h4>
+                        <ul id="lb-hard"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <p class="instructions">
+            <strong>Controls:</strong> Left-click to reveal. Right-click to flag/question. Click revealed numbers (Chord) to auto-reveal neighbors. Keyboard: Arrow keys to move, Enter to click, Space to flag.
+        </p>
+    </div>
+
+    <script src="scriptmin.js"></script>
+</body>
+</html>
